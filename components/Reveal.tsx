@@ -60,7 +60,7 @@ export function Reveal({ children, as: Tag = "div", className = "", variant = "t
   );
 }
 
-type Segment = { text: string; className?: string };
+type Segment = { text: string; className?: string } | { node: ReactNode };
 
 /** Splits a heading into words that rise out of a mask one after another. Use inside <Reveal variant="words">. */
 export function SplitWords({ segments }: { segments: (string | Segment)[] }) {
@@ -68,6 +68,13 @@ export function SplitWords({ segments }: { segments: (string | Segment)[] }) {
   return (
     <>
       {segments.map((seg, s) => {
+        if (typeof seg === "object" && "node" in seg) {
+          return (
+            <span key={s} className="word">
+              <span style={{ "--i": i++ } as CSSProperties}>{seg.node}</span>
+            </span>
+          );
+        }
         const { text, className } = typeof seg === "string" ? { text: seg, className: undefined } : seg;
         return (
           <span key={s} className={className}>

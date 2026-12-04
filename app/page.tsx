@@ -11,11 +11,11 @@ import { ArrowIcon } from "@/components/icons";
 import { EnquiryLink } from "@/components/Enquiry";
 import { AvailabilityTicker } from "@/components/AvailabilityTicker";
 import { Robot } from "@/components/Robot";
+import { Chip, Emoji } from "@/components/Chip";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-mute">
-      <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
       {children}
     </p>
   );
@@ -29,6 +29,11 @@ export default async function Home() {
     ...visibleProjects.map((p) => getVimeoMeta(p.video)),
   ]);
   const [featured, ...rest] = visibleProjects;
+  // Thumbnail of a project by slug, for the small pictures set into headlines.
+  const thumb = (slug: string) => {
+    const i = visibleProjects.findIndex((p) => p.slug === slug);
+    return i < 0 ? null : (visibleProjects[i].poster ?? metas[i].thumbnail);
+  };
 
   return (
     <>
@@ -41,30 +46,34 @@ export default async function Home() {
             <span>{site.shortTitle}</span>
             <span className="flex items-center gap-2">
               <span className="relative flex size-2" aria-hidden="true">
-                <span className="absolute inset-0 animate-ping rounded-full bg-volt/60 motion-reduce:hidden" />
-                <span className="relative size-2 rounded-full bg-volt" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-live/60 motion-reduce:hidden" />
+                <span className="relative size-2 rounded-full bg-live" />
               </span>
               Available for work
             </span>
           </p>
           <h1
             id="hero-title"
-            className="font-display mt-10 max-w-[18ch] text-[clamp(2.25rem,5.4vw,5.25rem)] text-bone"
+            className="font-display mt-10 max-w-[23ch] text-[clamp(2.25rem,4.9vw,4.75rem)] leading-[1.06] text-bone"
           >
-            Helping brands explain what they&rsquo;re building<span className="text-volt">.</span>
+            I&rsquo;m <Chip src={site.portrait.src} round /> Cross, a motion designer helping{" "}
+            <Chip src={thumb("nilgpt")} />
+            AI, <Chip src={thumb("sendana")} />
+            fintech and <Chip src={thumb("hedge")} />
+            Web3 brands explain <Emoji>⚡</Emoji> what they&rsquo;re building.
           </h1>
           <div className="mt-12 flex flex-col gap-10 sm:mt-16 md:flex-row md:items-end md:justify-between">
             <p className="max-w-md text-base leading-relaxed text-mute sm:text-lg">{site.positioning}</p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="#work"
-                className="rounded-full bg-bone px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-volt hover:text-on-volt"
+                className="rounded-none bg-bone px-6 py-3 text-sm font-medium text-ink transition-colors hover:opacity-80"
               >
                 View work
               </Link>
               <Link
                 href="#start"
-                className="rounded-full border border-line px-6 py-3 text-sm text-bone transition-colors hover:border-bone/40"
+                className="rounded-none border border-line px-6 py-3 text-sm text-bone transition-colors hover:border-bone/40"
               >
                 Start a project
               </Link>
@@ -108,10 +117,22 @@ export default async function Home() {
 
           <div className="lg:pt-20">
             <Reveal as="h2" variant="words" id="about-title" className={`${h2} max-w-[24ch]`}>
-              <SplitWords segments={[site.about[0]]} />
+              <SplitWords
+                segments={[
+                  "I work with startups and tech companies on ",
+                  { node: <Chip src={thumb("sp3nd")} /> },
+                  "product motion, ",
+                  { node: <Chip src={thumb("aster-open-a-position")} /> },
+                  "launch videos, ",
+                  { node: <Chip src={thumb("klava")} /> },
+                  "explainers and ",
+                  { node: <Emoji>✨</Emoji> },
+                  "UI animation.",
+                ]}
+              />
             </Reveal>
             <div className="mt-12 max-w-xl space-y-6 text-lg leading-relaxed text-mute">
-              {site.about.slice(1).map((p, i) => (
+              {[site.about[0], site.about[2]].map((p, i) => (
                 <Reveal as="p" key={p} delay={150 + i * 120}>
                   {p}
                 </Reveal>
@@ -171,7 +192,8 @@ export default async function Home() {
       </section>
 
       {/* Services */}
-      <section id="services" className="container-x section" aria-labelledby="services-title">
+      <section id="services" className="band-dark mt-[clamp(7rem,16vw,14rem)] py-[clamp(6rem,12vw,10rem)]" aria-labelledby="services-title">
+        <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
           <Reveal variant="ui">
             <SectionLabel>What I do</SectionLabel>
@@ -207,6 +229,7 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       {/* Contact */}
@@ -222,8 +245,8 @@ export default async function Home() {
             </Reveal>
 
             <Reveal variant="text" delay={150} className="mt-12">
-              <EnquiryLink className="group flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-volt/10 text-volt">
+              <EnquiryLink className="group flex items-center gap-4 rounded-none border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25">
+                <span className="grid size-12 shrink-0 place-items-center rounded-none bg-volt/10 text-volt">
                   <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
                     <path d="M3 5.5l7 5 7-5" strokeLinejoin="round" />
@@ -239,9 +262,9 @@ export default async function Home() {
                 href={site.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-4 flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25"
+                className="group mt-4 flex items-center gap-4 rounded-none border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold/10 text-gold">
+                <span className="grid size-12 shrink-0 place-items-center rounded-none bg-gold/10 text-gold">
                   <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                     <rect x="2.5" y="4" width="15" height="13" rx="2" />
                     <path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3" strokeLinecap="round" />
@@ -262,7 +285,7 @@ export default async function Home() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface/60 px-5 py-5 text-[15px] font-medium text-bone transition-colors hover:border-bone/25"
+                    className="group flex items-center justify-between gap-3 rounded-none border border-line bg-surface/60 px-5 py-5 text-[15px] font-medium text-bone transition-colors hover:border-bone/25"
                   >
                     {s.label}
                     <ArrowIcon className="size-4 text-mute transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-volt" />
@@ -282,7 +305,7 @@ export default async function Home() {
               <Robot greeting="Let’s build something" />
             </Reveal>
             <Reveal variant="section" delay={150} className="mt-8">
-              <div id="start" className="scroll-mt-32 rounded-3xl border border-line bg-surface/60 p-6 sm:p-10">
+              <div id="start" className="scroll-mt-32 rounded-none border border-line bg-surface/60 p-6 sm:p-10">
                 <ProjectForm />
               </div>
             </Reveal>
