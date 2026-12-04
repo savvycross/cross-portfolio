@@ -161,6 +161,9 @@ export default async function ProjectPage({ params }: Params) {
       {!nda && project.gallery && project.gallery.length > 0 && (
         <MediaSection label="Frames" items={project.gallery} title={project.title} />
       )}
+      {!nda && project.videos && project.videos.length > 0 && (
+        <MediaSection label="More videos" items={project.videos} title={project.title} />
+      )}
 
       <section className="container-x py-32 sm:py-48" aria-labelledby="related-title">
         <Reveal className="mb-16 flex items-end justify-between gap-6">

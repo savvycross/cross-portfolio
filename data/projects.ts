@@ -41,9 +41,27 @@ export type Project = {
   process?: MediaItem[];
   /** Still frames and supporting visuals. Only add approved assets. */
   gallery?: MediaItem[];
+  /** Extra Vimeo videos for the same project, shown under "More videos". */
+  videos?: MediaItem[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "aster",
+    title: "Aster",
+    client: "Aster",
+    categories: ["Product Motion"],
+    role: "Motion Designer",
+    summary: "Motion design work for Aster.",
+    video: "https://vimeo.com/1252824289",
+    videos: [
+      { src: "https://vimeo.com/1252825907", alt: "Aster video 2", type: "video" },
+      { src: "https://vimeo.com/1252827804", alt: "Aster video 3", type: "video" },
+      { src: "https://vimeo.com/1252828740", alt: "Aster video 4", type: "video" },
+      { src: "https://vimeo.com/1252828706", alt: "Aster video 5", type: "video" },
+    ],
+    visibility: "public",
+  },
   {
     slug: "sendana",
     title: "Sendana",
