@@ -33,14 +33,13 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-line bg-ink">
       <nav aria-label="Main" className="container-x flex h-[var(--header)] items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-bone">
-          <span className="size-2 rounded-full bg-volt" aria-hidden="true" />
           {site.name}
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="rounded-full px-4 py-2 text-sm text-mute transition-colors hover:text-bone">
+              <Link href={l.href} className="rounded-none px-4 py-2 text-sm text-mute transition-colors hover:text-bone">
                 {l.label}
               </Link>
             </li>
@@ -51,13 +50,13 @@ export function Nav() {
           <ThemeToggle />
           <Link
             href="/#start"
-            className="hidden rounded-full bg-bone px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-volt hover:text-on-volt md:block"
+            className="hidden rounded-none bg-bone px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:opacity-80 md:block"
           >
             Start a project
           </Link>
           <button
             type="button"
-            className="relative grid size-10 cursor-pointer place-items-center rounded-full border border-line md:hidden"
+            className="relative grid size-10 cursor-pointer place-items-center rounded-none border border-line md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -90,7 +89,7 @@ export function Nav() {
           <Link
             href="/#start"
             onClick={() => setOpen(false)}
-            className="block w-full rounded-full bg-bone px-6 py-4 text-center text-sm font-medium text-ink"
+            className="block w-full rounded-none bg-bone px-6 py-4 text-center text-sm font-medium text-ink"
           >
             Start a project
           </Link>

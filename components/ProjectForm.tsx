@@ -27,7 +27,7 @@ function Field({ label, htmlFor, children, className = "" }: { label: string; ht
 function Select({ id, name, placeholder, options }: { id: string; name: string; placeholder: string; options: string[] }) {
   return (
     <div className="relative">
-      <select id={id} name={name} defaultValue="" className={`${field} cursor-pointer appearance-none rounded-full pr-12 [&:has(option[value='']:checked)]:text-mute [&>option]:bg-surface [&>option]:text-bone`}>
+      <select id={id} name={name} defaultValue="" className={`${field} cursor-pointer appearance-none rounded-none pr-12 [&:has(option[value='']:checked)]:text-mute [&>option]:bg-surface [&>option]:text-bone`}>
         <option value="">{placeholder}</option>
         {options.map((o) => (
           <option key={o} value={o}>
@@ -95,7 +95,7 @@ export function ProjectForm() {
       className={`grid gap-6 transition-[opacity,filter] duration-500 sm:grid-cols-2 sm:gap-x-5 ${sent ? "pointer-events-none opacity-0 blur-sm" : ""}`}
     >
       <Field label="Name" htmlFor="f-name">
-        <input id="f-name" name="name" required autoComplete="name" placeholder="Your name" className={`${field} rounded-full`} />
+        <input id="f-name" name="name" required autoComplete="name" placeholder="Your name" className={`${field} rounded-none`} />
       </Field>
       <Field label="Email" htmlFor="f-email">
         <input
@@ -105,7 +105,7 @@ export function ProjectForm() {
           required
           autoComplete="email"
           placeholder="you@company.com"
-          className={`${field} rounded-full`}
+          className={`${field} rounded-none`}
         />
       </Field>
       <Field label="Project type" htmlFor="f-type">
@@ -124,7 +124,7 @@ export function ProjectForm() {
           required
           rows={5}
           placeholder="Tell me about your product and what you're launching..."
-          className={`${field} resize-y rounded-2xl leading-relaxed`}
+          className={`${field} resize-y rounded-none leading-relaxed`}
         />
       </Field>
 
@@ -132,7 +132,7 @@ export function ProjectForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-volt px-6 py-4 text-[15px] font-medium text-on-volt transition-[filter,transform] hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+          className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-none bg-volt px-6 py-4 text-[15px] font-medium text-on-volt transition-[filter,transform] hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
         >
           {status === "sending" && (
             <span className="size-4 animate-spin rounded-full border-2 border-on-volt/30 border-t-on-volt" aria-hidden="true" />
@@ -167,7 +167,7 @@ export function ProjectForm() {
       >
         {sent && (
           <>
-            <span className="success-check grid size-16 place-items-center rounded-full bg-volt text-on-volt">
+            <span className="success-check grid size-16 place-items-center rounded-none bg-volt text-on-volt">
               <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
               </svg>

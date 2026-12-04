@@ -41,8 +41,8 @@ export function AvailabilityTicker({ label, items, className = "", size = "lg" }
     <div ref={ref} className={className}>
       <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-gold">
         <span className="relative flex size-2" aria-hidden="true">
-          <span className="absolute inset-0 animate-ping rounded-full bg-volt/50 motion-reduce:hidden" />
-          <span className="relative size-2 rounded-full bg-volt" />
+          <span className="absolute inset-0 animate-ping rounded-full bg-live/50 motion-reduce:hidden" />
+          <span className="relative size-2 rounded-full bg-live" />
         </span>
         {label}
       </p>
