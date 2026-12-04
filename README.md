@@ -41,6 +41,7 @@ Everything editable lives in two files. You never need to touch the components.
 | `poster` | Optional still, e.g. `/images/sp3nd.jpg`. Defaults to the Vimeo thumbnail |
 | `visibility` | `public`, `nda` (listed, no media shown) or `hidden` |
 | `concept` | Labels the project as a concept instead of client work |
+| `videos` | Extra Vimeo videos for the same project, shown under "More videos" |
 | `process` / `gallery` | Styleframes, storyboards, stills. Images go in `public/images/`, or use Vimeo links with `type: "video"` |
 
 Leave any optional field out and its section doesn't render.
