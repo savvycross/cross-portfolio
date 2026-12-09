@@ -9,16 +9,13 @@ const links = [
 ];
 
 /**
- * Floating header: a rounded bar that hovers just below the top of the screen
- * and stays there while the page scrolls underneath it.
+ * Header: a straight, full-width bar pinned to the top of the screen. It is
+ * see-through and blurred, so the page scrolls underneath it.
  */
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
-      <nav
-        aria-label="Main"
-        className="nav-float mx-auto flex h-14 max-w-[calc(var(--max)+2rem)] items-center justify-between gap-4 rounded-full pl-5 pr-2 sm:pl-6"
-      >
+    <header className="nav-bar sticky top-0 z-50">
+      <nav aria-label="Main" className="container-x flex h-16 items-center justify-between gap-4">
         <Link href="/" className="truncate text-[15px] font-semibold tracking-[-0.01em] text-bone">
           {site.name} <span className="hidden font-normal text-mute min-[400px]:inline">{site.handle}</span>
         </Link>
