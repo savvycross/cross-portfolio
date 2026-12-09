@@ -15,7 +15,7 @@ export const site = {
   //   {{Label}}   a small highlighted tag that jumps to the contact section
   // Each string is its own paragraph; the ones after the first are a touch smaller.
   story: [
-    "Hi, I'm **Cross Makele**, a motion designer helping brands explain what they're building. I make launch, product and campaign videos for [[Aster]], [[Flap]], [[Nillion]], [[Sendana]], [[Bachs]] and [[SP3ND]], across **Web3**, **AI** and **fintech**, and have made every [[CircuitX]] video **since launch**.",
+    "Hi, I'm **Cross Makele**, Motion Designer helping brands explain what they're building. I make launch, product and campaign videos for [[Aster]], [[Flap]], [[Nillion]], [[Sendana]], [[Bachs]] and [[SP3ND]], across **Web3**, **AI** and **fintech**, and have made every [[CircuitX]] video **since launch**, recognised by [[Helius]].",
     "Built in **After Effects**, **Figma** and **Blender**.",
     "Open to {{Freelance}}, {{Full-time}} and {{Retainer}} work.",
   ],

@@ -29,6 +29,8 @@ export const brands: Record<string, Brand> = {
   // Every CircuitX video since launch. Add a milestone as `stat`, e.g. { value: "$XM+", label: "volume" }.
   CircuitX: { logo: "/logos/circuitx.png", url: "https://circuitx.trade" },
   Flap: { logo: "/logos/flap.jpg" },
+  // Mentioned in the intro (recognised CircuitX); not a client, so not in topBrands.
+  Helius: { logo: "/logos/helius.jpg", url: "https://www.helius.dev" },
   Nillion: { logo: "/logos/nillion.jpg" },
   Sendana: { logo: "/logos/sendana.png" },
   // No public videos yet: shows as "Coming soon" until a project with client "Bachs" is added.
