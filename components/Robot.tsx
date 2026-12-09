@@ -96,7 +96,7 @@ export function Robot({ greeting = "Hey there!", className = "" }: Props) {
 
   return (
     <div ref={root} className={`robot relative select-none ${className}`} aria-hidden="true">
-      <span className="bubble absolute -top-2 right-[70%] whitespace-nowrap rounded-none border border-line bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-bone">
+      <span className="bubble absolute -top-2 right-[70%] whitespace-nowrap rounded-full rounded-br-sm border border-line bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-bone">
         {greeting}
       </span>
       <svg viewBox="0 0 120 160" className="h-auto w-full cursor-pointer">

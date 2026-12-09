@@ -28,7 +28,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-10 cursor-pointer place-items-center rounded-none border border-line text-bone transition-colors hover:border-bone/40"
+      className="grid size-9 cursor-pointer place-items-center rounded-full bg-card text-bone shadow-[var(--shadow)] transition-transform hover:-translate-y-0.5"
     >
       {theme === "dark" ? (
         // Sun

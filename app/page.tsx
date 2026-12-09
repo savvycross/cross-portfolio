@@ -1,89 +1,99 @@
-import Image from "next/image";
-import Link from "next/link";
 import { site } from "@/data/site";
-import { visibleProjects } from "@/data/projects";
-import { formatDuration, getVimeoMeta } from "@/lib/vimeo";
+import { brands } from "@/data/brands";
+import { visibleProjects, type Project } from "@/data/projects";
+import { formatDuration, getVimeoMeta, type VimeoMeta } from "@/lib/vimeo";
 import { HeroReel } from "@/components/HeroReel";
-import { ProjectCard } from "@/components/ProjectCard";
-import { Reveal, SplitWords } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
 import { ProjectForm } from "@/components/ProjectForm";
-import { ArrowIcon } from "@/components/icons";
-import { EnquiryLink } from "@/components/Enquiry";
-import { AvailabilityTicker } from "@/components/AvailabilityTicker";
-import { Robot } from "@/components/Robot";
-import { Chip, Emoji } from "@/components/Chip";
+import { Socials } from "@/components/Socials";
+import { Story, type BrandTile } from "@/components/Story";
+import { WorkRows, type WorkGroup } from "@/components/WorkRows";
+import Image from "next/image";
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function Heading({ eyebrow, id, children }: { eyebrow: string; id: string; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-mute">
-      {children}
-    </p>
+    <Reveal variant="text" className="mb-8 sm:mb-10">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id} className="font-display mt-3 text-[clamp(2.25rem,4.6vw,3rem)]">
+        {children}
+      </h2>
+    </Reveal>
   );
 }
 
-const h2 = "font-display text-[clamp(1.75rem,3.2vw,3rem)]";
+/** Groups projects into one row per client, in the order they appear in data/projects.ts. */
+function groupWork(projects: Project[], metas: VimeoMeta[], tiles: Record<string, BrandTile>): WorkGroup[] {
+  const groups = new Map<string, WorkGroup & { cats: Set<string> }>();
+  projects.forEach((p, i) => {
+    const name = p.concept ? "Concepts" : (p.client ?? p.title);
+    let g = groups.get(name);
+    if (!g) {
+      g = {
+        key: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name,
+        tile: tiles[name] ?? { src: p.poster ?? metas[i].thumbnail, kind: "thumb" },
+        meta: { value: "", label: "" },
+        tags: "",
+        items: [],
+        cats: new Set(),
+      };
+      groups.set(name, g);
+    }
+    p.categories.forEach((c) => g.cats.add(c));
+    g.items.push({
+      slug: p.slug,
+      title: p.title,
+      video: p.video,
+      poster: p.poster ?? metas[i].thumbnail,
+      aspect: metas[i].aspect,
+      duration: formatDuration(metas[i].duration),
+      nda: p.visibility === "nda",
+    });
+  });
+  return [...groups.values()].map(({ cats, ...g }) => ({
+    ...g,
+    tags: [...cats].slice(0, 2).join(" · "),
+    meta: brands[g.name]?.stat ?? {
+      value: String(g.items.length),
+      label: g.name === "Concepts" ? (g.items.length === 1 ? "concept" : "concepts") : g.items.length === 1 ? "video" : "videos",
+    },
+  }));
+}
 
 export default async function Home() {
   const [reel, ...metas] = await Promise.all([
     getVimeoMeta(site.showreel),
     ...visibleProjects.map((p) => getVimeoMeta(p.video)),
   ]);
-  const [featured, ...rest] = visibleProjects;
-  // Thumbnail of a project by slug, for the small pictures set into headlines.
-  const thumb = (slug: string) => {
-    const i = visibleProjects.findIndex((p) => p.slug === slug);
-    return i < 0 ? null : (visibleProjects[i].poster ?? metas[i].thumbnail);
-  };
+
+  // Each brand's tile: its logo if there is one, otherwise its first video's thumbnail.
+  const tiles: Record<string, BrandTile> = {};
+  visibleProjects.forEach((p, i) => {
+    const name = p.client;
+    if (!name || tiles[name]) return;
+    const logo = brands[name]?.logo;
+    tiles[name] = logo ? { src: logo, kind: "logo" } : { src: p.poster ?? metas[i].thumbnail, kind: "thumb" };
+  });
+  const groups = groupWork(visibleProjects, metas, tiles);
+  const clients = Object.keys(tiles);
 
   return (
     <>
-      {/* Hero */}
-      <section className="container-x pt-20 sm:pt-32" aria-labelledby="hero-title">
-        <div className="intro">
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-mute">
-            <span className="text-bone">{site.name}</span>
-            <span className="h-px w-6 bg-line" aria-hidden="true" />
-            <span>{site.shortTitle}</span>
-            <span className="flex items-center gap-2">
-              <span className="relative flex size-2" aria-hidden="true">
-                <span className="absolute inset-0 animate-ping rounded-full bg-live/60 motion-reduce:hidden" />
-                <span className="relative size-2 rounded-full bg-live" />
-              </span>
-              Available for work
-            </span>
-          </p>
-          <h1
-            id="hero-title"
-            className="font-display mt-10 max-w-[23ch] text-[clamp(2.25rem,4.9vw,4.75rem)] leading-[1.06] text-bone"
-          >
-            I&rsquo;m <Chip src={site.portrait.src} round /> Cross, a motion designer helping{" "}
-            <Chip src={thumb("nilgpt")} />
-            AI, <Chip src={thumb("sendana")} />
-            fintech and <Chip src={thumb("hedge")} />
-            Web3 brands explain <Emoji>⚡</Emoji> what they&rsquo;re building.
-          </h1>
-          <div className="mt-12 flex flex-col gap-10 sm:mt-16 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-base leading-relaxed text-mute sm:text-lg">{site.positioning}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="#work"
-                className="rounded-none bg-bone px-6 py-3 text-sm font-medium text-ink transition-colors hover:opacity-80"
-              >
-                View work
-              </Link>
-              <Link
-                href="#start"
-                className="rounded-none border border-line px-6 py-3 text-sm text-bone transition-colors hover:border-bone/40"
-              >
-                Start a project
-              </Link>
-            </div>
-          </div>
+      {/* Story */}
+      <section className="container-x pt-14 sm:pt-24" aria-label="Introduction">
+        <h1 className="sr-only">
+          {site.name}, {site.shortTitle}
+        </h1>
+        <div className="max-w-[60rem]">
+          <Story paragraphs={site.story} tiles={tiles} />
+        </div>
+        <div className="intro mt-10">
+          <Socials />
         </div>
       </section>
 
       {/* Showreel */}
-      <section id="reel" aria-label="Showreel" className="container-x mt-20 sm:mt-28">
+      <section id="reel" aria-label="Showreel" className="container-x mt-16 sm:mt-20">
         <HeroReel
           loopUrl={site.openingAnimation ?? site.showreel}
           reelUrl={site.showreel}
@@ -93,224 +103,105 @@ export default async function Home() {
         />
       </section>
 
-      {/* About */}
-      <section id="about" className="container-x section" aria-labelledby="about-title">
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
-          <div>
-            <Reveal variant="ui">
-              <SectionLabel>About</SectionLabel>
-            </Reveal>
-            <Reveal variant="media" className="mt-10 max-w-lg">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] bg-surface">
-                <Image
-                  src={site.portrait.src}
-                  alt={site.portrait.alt}
-                  fill
-                  sizes="(min-width: 1024px) 32rem, 100vw"
-                  quality={95}
-                  placeholder="blur"
-                  className="object-cover object-[50%_20%]"
-                />
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:pt-20">
-            <Reveal as="h2" variant="words" id="about-title" className={`${h2} max-w-[24ch]`}>
-              <SplitWords
-                segments={[
-                  "I work with startups and tech companies on ",
-                  { node: <Chip src={thumb("sp3nd")} /> },
-                  "product motion, ",
-                  { node: <Chip src={thumb("aster-open-a-position")} /> },
-                  "launch videos, ",
-                  { node: <Chip src={thumb("klava")} /> },
-                  "explainers and ",
-                  { node: <Emoji>✨</Emoji> },
-                  "UI animation.",
-                ]}
-              />
-            </Reveal>
-            <div className="mt-12 max-w-xl space-y-6 text-lg leading-relaxed text-mute">
-              {[site.about[0], site.about[2]].map((p, i) => (
-                <Reveal as="p" key={p} delay={150 + i * 120}>
-                  {p}
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal variant="section" className="mt-16 border-t border-line pt-12">
-              <AvailabilityTicker label={site.availabilityLabel} items={site.opportunities} />
-            </Reveal>
-
-            <dl className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-              <Reveal variant="ui">
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Tools</dt>
-                <dd className="mt-2 text-bone">{site.tools.primary.join(", ")}</dd>
-              </Reveal>
-              <Reveal variant="ui" delay={100}>
-                <dt className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Workflow</dt>
-                <dd className="mt-2 text-bone">{site.tools.workflow.join(", ")}</dd>
-              </Reveal>
-            </dl>
+      {/* Worked with */}
+      <section className="mt-20 sm:mt-24" aria-labelledby="clients-title">
+        <div className="container-x">
+          <p id="clients-title" className="eyebrow">
+            Worked with
+          </p>
+        </div>
+        <div className="container-x mt-6">
+          <div className="marquee overflow-hidden">
+            <ul className="marquee-track">
+              {[0, 1].map((copy) =>
+                clients.map((name) => (
+                  <li key={`${copy}-${name}`} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center gap-3 pr-12 text-[19px] font-medium tracking-[-0.02em] text-soft">
+                    <span className="relative size-8 overflow-hidden rounded-[9px] bg-surface">
+                      {tiles[name].src && (
+                        <Image
+                          src={tiles[name].src!}
+                          alt=""
+                          fill
+                          sizes="32px"
+                          className={tiles[name].kind === "logo" ? "object-contain p-1.5" : "object-cover"}
+                        />
+                      )}
+                    </span>
+                    {name}
+                  </li>
+                )),
+              )}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Selected work */}
-      <section id="work" className="container-x section" aria-labelledby="work-title">
-        <div className="mb-16 flex items-end justify-between gap-6 sm:mb-24">
-          <div>
-            <Reveal variant="ui">
-              <SectionLabel>Selected work</SectionLabel>
-            </Reveal>
-            <Reveal as="h2" variant="words" id="work-title" className={`${h2} mt-6`}>
-              <SplitWords segments={["Products, explained in motion."]} />
-            </Reveal>
-          </div>
-          <Reveal variant="ui" delay={300} className="hidden font-mono text-sm text-mute sm:block">
-            ({String(visibleProjects.length).padStart(2, "0")})
-          </Reveal>
-        </div>
-
-        {featured && (
-          <Reveal variant="card">
-            <ProjectCard project={featured} index={0} poster={featured.poster ?? metas[0].thumbnail} featured />
-          </Reveal>
-        )}
-        <div className="mt-24 grid gap-x-10 gap-y-20 md:grid-cols-2 lg:gap-x-16 lg:gap-y-32">
-          {rest.map((p, i) => {
-            // An odd project out closes the grid at full width instead of sitting alone.
-            const wide = rest.length % 2 === 1 && i === rest.length - 1;
-            return (
-              <Reveal key={p.slug} variant="card" delay={wide ? 0 : (i % 2) * 140} className={wide ? "md:col-span-2" : ""}>
-                <ProjectCard project={p} index={i + 1} poster={p.poster ?? metas[i + 1].thumbnail} featured={wide} />
-              </Reveal>
-            );
-          })}
-        </div>
+      {/* Work */}
+      <section id="work" className="container-x scroll-mt-8 pt-24 sm:pt-32" aria-labelledby="work-title">
+        <Heading eyebrow="Work" id="work-title">
+          Selected work, by brand.
+        </Heading>
+        <WorkRows groups={groups} />
       </section>
 
       {/* Services */}
-      <section id="services" className="band-dark mt-[clamp(7rem,16vw,14rem)] py-[clamp(6rem,12vw,10rem)]" aria-labelledby="services-title">
-        <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
-          <Reveal variant="ui">
-            <SectionLabel>What I do</SectionLabel>
-          </Reveal>
-          <Reveal as="h2" variant="words" id="services-title" className={`${h2} max-w-[22ch]`}>
-            <SplitWords
-              segments={[
-                "I help brands make complex products and ideas ",
-                { text: "easier to understand through motion.", className: "text-mute" },
-              ]}
-            />
-          </Reveal>
-        </div>
-
-        <ul className="mt-20 border-t border-line sm:mt-28">
-          {site.services.map((s) => (
-            <li key={s.outcome} className="service-row group border-b border-line">
-              <div className="grid gap-5 py-10 sm:py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
-                <Reveal as="h3" variant="heading" className="font-display text-[clamp(1.375rem,2.2vw,2rem)] transition-colors duration-500 group-hover:text-volt">
-                  {s.outcome}
-                </Reveal>
-                <div className="grid gap-5 sm:grid-cols-[1.3fr_1fr] sm:gap-12 lg:pt-1">
-                  <Reveal as="p" delay={120} className="leading-relaxed text-mute">
-                    {s.body}
-                  </Reveal>
-                  <Reveal as="ul" variant="ui" delay={220} className="service-items space-y-1 font-mono text-xs uppercase leading-6 tracking-[0.14em] text-mute">
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </Reveal>
-                </div>
-              </div>
-            </li>
+      <section id="services" className="container-x scroll-mt-8 pt-24 sm:pt-32" aria-labelledby="services-title">
+        <Heading eyebrow="Services" id="services-title">
+          What I make for you.
+        </Heading>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {site.services.map((s, i) => (
+            <Reveal as="li" key={s.outcome} variant="card" delay={(i % 2) * 90} className="card flex flex-col p-6 sm:p-7">
+              <p className="text-[12px] tabular-nums text-mute">0{i + 1}</p>
+              <h3 className="mt-2 text-[17px] font-medium tracking-[-0.01em] text-bone">{s.outcome}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-soft">{s.body}</p>
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {s.items.map((item) => (
+                  <li key={item} className="rounded-full bg-surface px-2.5 py-1 text-[12px] text-soft">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
         </ul>
-        </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="container-x section pb-32 sm:pb-48" aria-labelledby="contact-title">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
-          {/* Left: pitch + direct links */}
-          <div className="min-w-0">
-            <Reveal variant="ui">
-              <SectionLabel>Contact</SectionLabel>
-            </Reveal>
-            <Reveal as="h2" variant="words" id="contact-title" className="font-display mt-8 max-w-[16ch] text-[clamp(2.25rem,4.2vw,4rem)]">
-              <SplitWords segments={["Building something? Let’s explain it", { text: ".", className: "text-volt" }]} />
-            </Reveal>
-
-            <Reveal variant="text" delay={150} className="mt-12">
-              <EnquiryLink className="group flex items-center gap-4 rounded-none border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25">
-                <span className="grid size-12 shrink-0 place-items-center rounded-none bg-volt/10 text-volt">
-                  <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
-                    <path d="M3 5.5l7 5 7-5" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-mute">Email</span>
-                  <span className="mt-1 block truncate text-[17px] font-medium text-bone">{site.email}</span>
-                </span>
-                <ArrowIcon className="size-4 shrink-0 text-mute transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-volt" />
-              </EnquiryLink>
-              <a
-                href={site.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-4 flex items-center gap-4 rounded-none border border-line bg-surface/60 p-5 transition-colors hover:border-bone/25"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-none bg-gold/10 text-gold">
-                  <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <rect x="2.5" y="4" width="15" height="13" rx="2" />
-                    <path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-mute">Book a call</span>
-                  <span className="mt-1 block truncate text-[17px] font-medium text-bone">Pick a time that works for you</span>
-                </span>
-                <ArrowIcon className="size-4 shrink-0 text-mute transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-volt" />
-              </a>
-            </Reveal>
-
-            <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-              {site.socials.map((s, i) => (
-                <Reveal as="li" key={s.href} variant="ui" delay={200 + i * 60}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-none border border-line bg-surface/60 px-5 py-5 text-[15px] font-medium text-bone transition-colors hover:border-bone/25"
-                  >
-                    {s.label}
-                    <ArrowIcon className="size-4 text-mute transition-[color,translate] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-volt" />
-                  </a>
-                </Reveal>
-              ))}
-            </ul>
-
-            <Reveal variant="section" delay={250} className="mt-14">
-              <AvailabilityTicker label={site.availabilityLabel} items={site.opportunities} size="md" />
-            </Reveal>
+      <section id="contact" className="container-x scroll-mt-8 pb-16 pt-28 sm:pt-40" aria-labelledby="contact-title">
+        <Reveal variant="text" className="flex flex-col items-center text-center">
+          <h2 id="contact-title" className="font-display max-w-[18ch] text-[clamp(2.25rem,5vw,3.25rem)]">
+            Let&rsquo;s make your product easy to get.
+          </h2>
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-soft">{site.availability}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href={`mailto:${site.email}`}
+              className="rounded-full bg-bone px-6 py-3 text-[15px] font-medium text-ink transition-transform hover:-translate-y-0.5"
+            >
+              Email me
+            </a>
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card rounded-full px-6 py-3 text-[15px] font-medium text-bone transition-transform hover:-translate-y-0.5"
+            >
+              Book a call
+            </a>
           </div>
+          <Socials className="mt-8 justify-center" />
+        </Reveal>
 
-          {/* Right: project brief form, with the robot hovering above it */}
-          <div className="flex min-w-0 flex-col">
-            <Reveal variant="section" delay={300} className="mr-6 w-24 self-end sm:mr-10 sm:w-28">
-              <Robot greeting="Let’s build something" />
-            </Reveal>
-            <Reveal variant="section" delay={150} className="mt-8">
-              <div id="start" className="scroll-mt-32 rounded-none border border-line bg-surface/60 p-6 sm:p-10">
-                <ProjectForm />
-              </div>
-            </Reveal>
+        <Reveal variant="section" className="card mx-auto mt-16 max-w-2xl p-6 sm:p-10">
+          <div id="start" className="scroll-mt-16">
+            <p className="eyebrow">Send a brief</p>
+            <p className="mt-2 text-[15px] text-soft">Tell me what you&rsquo;re launching and when.</p>
+            <div className="mt-8">
+              <ProjectForm />
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

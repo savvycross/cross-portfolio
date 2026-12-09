@@ -19,7 +19,7 @@ export function BackToTop() {
       onClick={() => window.scrollTo({ top: 0 })}
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
-      className={`fixed bottom-5 right-5 z-40 grid size-12 cursor-pointer place-items-center rounded-none border border-line bg-ink/85 text-bone shadow-lg shadow-black/20 backdrop-blur-md transition-[opacity,translate,border-color] duration-300 hover:border-volt hover:text-volt sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-5 right-5 z-40 grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-ink/85 text-bone shadow-lg shadow-black/20 backdrop-blur-md transition-[opacity,translate,border-color] duration-300 hover:border-volt hover:text-volt sm:bottom-8 sm:right-8 ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

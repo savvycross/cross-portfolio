@@ -28,6 +28,13 @@ Everything editable lives in two files. You never need to touch the components.
 
 **`data/site.ts`**: name, headline, bio, email, services, tools, socials, showreel.
 
+- `story`: the opening paragraph. `**bold**` sets words in black, `[[Brand]]` adds the brand's tile and
+  name, `{{Tag}}` adds a small highlighted tag that jumps to the contact form.
+
+**`data/brands.ts`**: one entry per client, all optional: `logo` (square image in `public/logos/`),
+`color` (brand colour for its name in the story), `stat` (one proof point for its work row, e.g.
+`{ value: "1M+", label: "views on X" }`). Projects are grouped into one row per `client` on the homepage.
+
 - `showreel`: Vimeo link for the reel.
 - `openingAnimation`: set to a Vimeo link to loop it in the hero. While it's `null`, the hero loops the showreel.
 - `socials`: uncomment and fill in real links. Empty = hidden.

@@ -59,7 +59,7 @@ export function ProjectCard({ project, index, poster, featured }: Props) {
           </div>
 
           {nda && (
-            <span className="absolute left-4 top-4 rounded-none border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
+            <span className="absolute left-4 top-4 rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
               Under NDA
             </span>
           )}

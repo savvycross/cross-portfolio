@@ -63,7 +63,7 @@ export function CursorLabel() {
 
   return (
     <div ref={el} className="cursor-label" aria-hidden="true">
-      <span className="flex items-center gap-2 rounded-none bg-bone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink shadow-lg shadow-black/20">
+      <span className="flex items-center gap-2 rounded-full bg-bone px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink shadow-lg shadow-black/20">
         <span className="size-1.5 rounded-full bg-volt" />
         <span ref={text}>View project</span>
       </span>
