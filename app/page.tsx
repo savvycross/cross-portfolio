@@ -40,7 +40,7 @@ function groupWork(projects: Project[], metas: VimeoMeta[], tiles: Record<string
   const tagsOf = (ps: Project[]) => [...new Set(ps.flatMap((p) => p.categories))].slice(0, 2).join(" · ");
 
   const rows: WorkGroup[] = topBrands.flatMap((name) => {
-    const own = projects.map((p, i) => [p, i] as const).filter(([p]) => !p.concept && p.client === name);
+    const own = projects.map((p, i) => [p, i] as const).filter(([p]) => p.client === name);
     if (!own.length) return [];
     return [
       {
@@ -54,7 +54,7 @@ function groupWork(projects: Project[], metas: VimeoMeta[], tiles: Record<string
     ];
   });
 
-  const rest = projects.map((p, i) => [p, i] as const).filter(([p]) => p.concept || !p.client || !topBrands.includes(p.client));
+  const rest = projects.map((p, i) => [p, i] as const).filter(([p]) => !p.client || !topBrands.includes(p.client));
   if (rest.length) {
     rows.push({
       key: "all-videos",
