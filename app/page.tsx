@@ -99,9 +99,8 @@ export default async function Home() {
     const logo = brands[name]?.logo;
     tiles[name] = logo ? { src: logo, kind: "logo" } : { src: p.poster ?? metas[i].thumbnail, kind: "thumb" };
   });
-  topBrands.forEach((name) => {
-    const logo = brands[name]?.logo;
-    if (!tiles[name] && logo) tiles[name] = { src: logo, kind: "logo" };
+  Object.entries(brands).forEach(([name, b]) => {
+    if (!tiles[name] && b.logo) tiles[name] = { src: b.logo, kind: "logo" };
   });
   const groups = groupWork(visibleProjects, metas, tiles);
   const clients = topBrands.filter((name) => tiles[name]);
