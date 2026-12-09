@@ -20,14 +20,17 @@ export type Brand = {
 /**
  * The brands that lead the homepage, in this order: they get their own work rows
  * and the "worked with" strip. Every other project goes into the "All videos" row.
+ * A top brand with no projects yet still gets a row, marked "Coming soon".
  */
-export const topBrands = ["Aster", "Flap", "Nillion", "Sendana", "SP3ND"];
+export const topBrands = ["Aster", "Flap", "Nillion", "Sendana", "Bachs", "SP3ND"];
 
 export const brands: Record<string, Brand> = {
   Aster: { logo: "/logos/aster.jpg" },
   Flap: { logo: "/logos/flap.jpg" },
   Nillion: { logo: "/logos/nillion.jpg" },
   Sendana: { logo: "/logos/sendana.png" },
+  // No public videos yet: shows as "Coming soon" until a project with client "Bachs" is added.
+  Bachs: { logo: "/logos/bachs.svg", url: "https://bachs.io" },
   SP3ND: { logo: "/logos/sp3nd.jpg" },
   Noise: {},
   Klava: {},

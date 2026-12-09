@@ -31,6 +31,7 @@
   --volt: #121214;
   --gold: #8b8b91;
   --shadow: 0 1px 2px rgb(18 18 20 / 0.04), 0 8px 24px -12px rgb(18 18 20 / 0.08);
+  --tint: #f0f0ec; /* a faintly darker band, for alternating sections */
   color-scheme: light;
 }
 
@@ -45,6 +46,7 @@
   --volt: #f4f4f1;
   --gold: #7a7a80;
   --shadow: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --tint: #121215;
   color-scheme: dark;
 }
 
@@ -92,12 +94,65 @@ body {
   line-height: 1.05;
 }
 
-/* Section heading: small grey label over a large sentence. */
+/* Section heading: small grey label over a large sentence, led by a tiny square. */
 .eyebrow {
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mute);
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  vertical-align: 1px;
+  background: currentColor;
+}
+
+/* ---------- Blueprint grid ----------
+   Two hairline rails run down the page just outside the content column;
+   full-width hairlines divide the sections; cell grids share their borders. */
+.frame {
+  position: relative;
+  --edge: calc(50% - min(50%, var(--max) / 2 + var(--gutter)) + var(--gutter) - var(--rail-gap));
+  --rail-gap: clamp(10px, 2.2vw, 28px);
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+  z-index: 1;
+}
+.frame::before {
+  left: var(--edge);
+}
+.frame::after {
+  right: var(--edge);
+}
+.band {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.band-first {
+  border-top: 0;
+}
+.band-tint {
+  background: var(--tint);
+}
+.cells {
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .card {

@@ -21,6 +21,19 @@ function Heading({ eyebrow, id, children }: { eyebrow: string; id: string; child
   );
 }
 
+const ic = { viewBox: "0 0 20 20", className: "size-[18px]", fill: "none", stroke: "currentColor", strokeWidth: 1.5, "aria-hidden": true } as const;
+/** One small line icon per service card, in order. */
+const serviceIcons = [
+  // Explain: play in a frame
+  <svg key="a" {...ic}><rect x="2.5" y="4" width="15" height="12" rx="2" /><path d="M8.5 7.5v5l4-2.5z" fill="currentColor" stroke="none" /></svg>,
+  // Launch: rocket-ish arrow
+  <svg key="b" {...ic}><path d="M5 15l10-10M8 5h7v7" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+  // Brand motion: orbit
+  <svg key="c" {...ic}><circle cx="10" cy="10" r="2.5" /><ellipse cx="10" cy="10" rx="7.5" ry="3.5" /></svg>,
+  // Keep showing up: repeat
+  <svg key="d" {...ic}><path d="M4 8a6 6 0 0 1 10.5-3M16 12a6 6 0 0 1-10.5 3M14.5 2v3h-3M5.5 18v-3h3" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+];
+
 /**
  * The work list: one row per top brand (data/brands.ts → topBrands, in that order),
  * then a single "All videos" row holding every other project.
@@ -41,7 +54,11 @@ function groupWork(projects: Project[], metas: VimeoMeta[], tiles: Record<string
 
   const rows: WorkGroup[] = topBrands.flatMap((name) => {
     const own = projects.map((p, i) => [p, i] as const).filter(([p]) => p.client === name);
-    if (!own.length) return [];
+    if (!own.length) {
+      return tiles[name]
+        ? [{ key: name.toLowerCase(), name, tile: tiles[name], meta: { value: "", label: "Coming soon" }, tags: "", items: [] }]
+        : [];
+    }
     return [
       {
         key: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -82,135 +99,136 @@ export default async function Home() {
     const logo = brands[name]?.logo;
     tiles[name] = logo ? { src: logo, kind: "logo" } : { src: p.poster ?? metas[i].thumbnail, kind: "thumb" };
   });
+  topBrands.forEach((name) => {
+    const logo = brands[name]?.logo;
+    if (!tiles[name] && logo) tiles[name] = { src: logo, kind: "logo" };
+  });
   const groups = groupWork(visibleProjects, metas, tiles);
   const clients = topBrands.filter((name) => tiles[name]);
 
   return (
-    <>
+    <div>
       {/* Story */}
-      <section className="container-x pt-14 sm:pt-24" aria-label="Introduction">
-        <h1 className="sr-only">
-          {site.name}, {site.shortTitle}
-        </h1>
-        <div className="max-w-[60rem]">
-          <Story paragraphs={site.story} tiles={tiles} />
-        </div>
-        <div className="intro mt-10">
-          <Socials />
+      <section className="band band-first" aria-label="Introduction">
+        <div className="container-x pb-14 pt-14 sm:pb-20 sm:pt-24">
+          <h1 className="sr-only">
+            {site.name}, {site.shortTitle}
+          </h1>
+          <div className="max-w-[60rem]">
+            <Story paragraphs={site.story} tiles={tiles} />
+          </div>
+          <div className="intro mt-10">
+            <Socials />
+          </div>
         </div>
       </section>
 
       {/* Showreel */}
-      <section id="reel" aria-label="Showreel" className="container-x mt-16 sm:mt-20">
-        <HeroReel
-          loopUrl={site.openingAnimation ?? site.showreel}
-          reelUrl={site.showreel}
-          poster={site.showreelPoster ?? reel.thumbnail}
-          aspect={reel.aspect}
-          duration={formatDuration(reel.duration)}
-        />
+      <section id="reel" aria-label="Showreel" className="band">
+        <div className="container-x py-10 sm:py-14">
+          <HeroReel
+            loopUrl={site.openingAnimation ?? site.showreel}
+            reelUrl={site.showreel}
+            poster={site.showreelPoster ?? reel.thumbnail}
+            aspect={reel.aspect}
+            duration={formatDuration(reel.duration)}
+          />
+        </div>
       </section>
 
-      {/* Worked with */}
-      <section className="mt-20 sm:mt-24" aria-labelledby="clients-title">
-        <div className="container-x">
-          <p id="clients-title" className="eyebrow">
+      {/* Worked with: one cell per top brand */}
+      <section className="band" aria-labelledby="clients-title">
+        <div className="container-x py-10 sm:py-12">
+          <p id="clients-title" className="eyebrow text-center">
             Worked with
           </p>
-        </div>
-        <div className="container-x mt-6">
-          <div className="marquee overflow-hidden">
-            <ul className="marquee-track">
-              {[0, 1].map((copy) =>
-                clients.map((name) => (
-                  <li key={`${copy}-${name}`} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center gap-3 pr-12 text-[19px] font-medium tracking-[-0.02em] text-soft">
-                    <span className="relative size-8 overflow-hidden rounded-[9px] bg-surface">
-                      {tiles[name].src && (
-                        <Image
-                          src={tiles[name].src!}
-                          alt=""
-                          fill
-                          sizes="32px"
-                          className="object-cover"
-                        />
-                      )}
-                    </span>
-                    {name}
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
+          <ul className="cells mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+            {clients.map((name, i) => (
+              <Reveal as="li" key={name} variant="ui" delay={i * 60} className="cell flex items-center justify-center gap-2.5 px-4 py-6">
+                <span className="relative size-7 shrink-0 overflow-hidden rounded-[8px] bg-surface">
+                  {tiles[name].src && <Image src={tiles[name].src!} alt="" fill sizes="28px" className="object-cover" />}
+                </span>
+                <span className="truncate text-[16px] font-medium tracking-[-0.02em] text-soft">{name}</span>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Work */}
-      <section id="work" className="container-x scroll-mt-8 pt-24 sm:pt-32" aria-labelledby="work-title">
-        <Heading eyebrow="Work" id="work-title">
-          Selected work, by brand.
-        </Heading>
-        <WorkRows groups={groups} />
+      <section id="work" className="band scroll-mt-4" aria-labelledby="work-title">
+        <div className="container-x py-20 sm:py-28">
+          <Heading eyebrow="Work" id="work-title">
+            Selected work, by brand.
+          </Heading>
+          <WorkRows groups={groups} />
+        </div>
       </section>
 
-      {/* Services */}
-      <section id="services" className="container-x scroll-mt-8 pt-24 sm:pt-32" aria-labelledby="services-title">
-        <Heading eyebrow="Services" id="services-title">
-          What I make for you.
-        </Heading>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {site.services.map((s, i) => (
-            <Reveal as="li" key={s.outcome} variant="card" delay={(i % 2) * 90} className="card flex flex-col p-6 sm:p-7">
-              <p className="text-[12px] tabular-nums text-mute">0{i + 1}</p>
-              <h3 className="mt-2 text-[17px] font-medium tracking-[-0.01em] text-bone">{s.outcome}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-soft">{s.body}</p>
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {s.items.map((item) => (
-                  <li key={item} className="rounded-full bg-surface px-2.5 py-1 text-[12px] text-soft">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </ul>
+      {/* Services: a grid of cells */}
+      <section id="services" className="band band-tint scroll-mt-4" aria-labelledby="services-title">
+        <div className="container-x py-20 sm:py-28">
+          <Heading eyebrow="Services" id="services-title">
+            What I make for you.
+          </Heading>
+          <ul className="cells grid sm:grid-cols-2">
+            {site.services.map((s, i) => (
+              <Reveal as="li" key={s.outcome} variant="ui" delay={(i % 2) * 90} className="cell flex flex-col bg-card p-6 sm:p-8">
+                <span className="grid size-9 place-items-center rounded-[10px] bg-surface text-bone">{serviceIcons[i % serviceIcons.length]}</span>
+                <h3 className="mt-5 text-[19px] font-medium tracking-[-0.02em] text-bone">{s.outcome}</h3>
+                <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-soft">{s.body}</p>
+                <ul className="mt-6 flex flex-wrap gap-1.5">
+                  {s.items.map((item) => (
+                    <li key={item} className="rounded-full border border-line px-2.5 py-1 text-[12px] text-soft">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="container-x scroll-mt-8 pb-16 pt-28 sm:pt-40" aria-labelledby="contact-title">
-        <Reveal variant="text" className="flex flex-col items-center text-center">
-          <h2 id="contact-title" className="font-display max-w-[18ch] text-[clamp(2.25rem,5vw,3.25rem)]">
-            Let&rsquo;s make your product easy to get.
-          </h2>
-          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-soft">{site.availability}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="rounded-full bg-bone px-6 py-3 text-[15px] font-medium text-ink transition-transform hover:-translate-y-0.5"
-            >
-              Email me
-            </a>
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card rounded-full px-6 py-3 text-[15px] font-medium text-bone transition-transform hover:-translate-y-0.5"
-            >
-              Book a call
-            </a>
-          </div>
-          <Socials className="mt-8 justify-center" />
-        </Reveal>
-
-        <Reveal variant="section" className="card mx-auto mt-16 max-w-2xl p-6 sm:p-10">
-          <div id="start" className="scroll-mt-16">
-            <p className="eyebrow">Send a brief</p>
-            <p className="mt-2 text-[15px] text-soft">Tell me what you&rsquo;re launching and when.</p>
-            <div className="mt-8">
-              <ProjectForm />
+      <section id="contact" className="band scroll-mt-4" aria-labelledby="contact-title">
+        <div className="container-x py-24 sm:py-32">
+          <Reveal variant="text" className="flex flex-col items-center text-center">
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title" className="font-display mt-3 max-w-[18ch] text-[clamp(2.25rem,5vw,3.25rem)]">
+              Let&rsquo;s make your product easy to get.
+            </h2>
+            <p className="mt-4 max-w-md text-[16px] leading-relaxed text-soft">{site.availability}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a
+                href={`mailto:${site.email}`}
+                className="rounded-full bg-bone px-6 py-3 text-[15px] font-medium text-ink transition-transform hover:-translate-y-0.5"
+              >
+                Email me
+              </a>
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card rounded-full px-6 py-3 text-[15px] font-medium text-bone transition-transform hover:-translate-y-0.5"
+              >
+                Book a call
+              </a>
             </div>
-          </div>
-        </Reveal>
+            <Socials className="mt-8 justify-center" />
+          </Reveal>
+
+          <Reveal variant="section" className="mx-auto mt-16 max-w-2xl border border-line bg-card p-6 sm:p-10">
+            <div id="start" className="scroll-mt-16">
+              <p className="eyebrow">Send a brief</p>
+              <p className="mt-2 text-[15px] text-soft">Tell me what you&rsquo;re launching and when.</p>
+              <div className="mt-8">
+                <ProjectForm />
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
-    </>
+    </div>
   );
 }
