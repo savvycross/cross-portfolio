@@ -22,7 +22,7 @@ export type Brand = {
  * and the "worked with" strip. Every other project goes into the "All videos" row.
  * A top brand with no projects yet still gets a row, marked "Coming soon".
  */
-export const topBrands = ["Aster", "CircuitX", "Flap", "Nillion", "Sendana", "Bachs", "SP3ND"];
+export const topBrands = ["Aster", "CircuitX", "Flap", "Sendana", "Bachs", "SP3ND"];
 
 export const brands: Record<string, Brand> = {
   Aster: { logo: "/logos/aster.jpg" },
@@ -31,7 +31,10 @@ export const brands: Record<string, Brand> = {
   Flap: { logo: "/logos/flap.jpg" },
   // Mentioned in the intro (recognised CircuitX); not a client, so not in topBrands.
   Helius: { logo: "/logos/helius.jpg", url: "https://www.helius.dev" },
+  // Concept intros (not clients): named in the intro, videos sit in "All videos".
   Nillion: { logo: "/logos/nillion.jpg" },
+  Gemini: { logo: "/logos/gemini.jpg", url: "https://www.gemini.com" },
+  Pons: { logo: "/logos/pons.jpg", url: "https://ponsfamily.com" },
   Sendana: { logo: "/logos/sendana.png" },
   // No public videos yet: shows as "Coming soon" until a project with client "Bachs" is added.
   Bachs: { logo: "/logos/bachs.svg", url: "https://bachs.io" },

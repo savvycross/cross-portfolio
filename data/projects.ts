@@ -211,6 +211,7 @@ export const projects: Project[] = [
     summary: "Motion design work created around Nillion’s technology and product ecosystem.",
     video: "https://vimeo.com/1230726751",
     visibility: "public",
+    concept: true,
   },
   {
     slug: "nillion-logo-animation",
