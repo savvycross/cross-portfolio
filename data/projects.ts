@@ -71,6 +71,18 @@ export const projects: Project[] = [
     visibility: "public",
   },
   {
+    slug: "pons",
+    title: "Pons Intro",
+    client: "Pons",
+    categories: ["Web3", "Launchpad", "Concept"],
+    role: "Motion Designer",
+    year: 2026,
+    summary: "A concept intro for Pons, the token launchpad on Robinhood Chain.",
+    video: "https://vimeo.com/1253984264",
+    concept: true,
+    visibility: "public",
+  },
+  {
     slug: "noise",
     title: "Noise",
     client: "Noise",
