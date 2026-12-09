@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { brands } from "@/data/brands";
 
-export type BrandTile = { src: string | null; kind: "logo" | "thumb" };
+export type BrandTile = { src: string | null; kind: "logo" | "thumb" | "icon" };
 
 const TOKEN = /(\*\*[^*]+\*\*|\[\[[^\]]+\]\]|\{\{[^}]+\}\})/;
 
@@ -15,11 +15,25 @@ export function Story({ paragraphs, tiles }: { paragraphs: string[]; tiles: Reco
   let t = 0;
   const step = (): CSSProperties => ({ "--t": t++ } as CSSProperties);
 
-  const render = (text: string): ReactNode[] =>
-    text.split(TOKEN).flatMap((part, i): ReactNode[] => {
+  const render = (text: string): ReactNode[] => {
+    // Punctuation right after a name ("Aster," / "fintech.") travels with it, so it never wraps alone.
+    const parts = text.split(TOKEN);
+    const tails: string[] = [];
+    for (let k = 1; k < parts.length; k++) {
+      const m = TOKEN.test(parts[k - 1]) ? parts[k].match(/^[,.;:!?)]+/) : null;
+      tails[k - 1] = m ? m[0] : "";
+      if (m) parts[k] = parts[k].slice(m[0].length);
+    }
+    return parts.flatMap((part, i): ReactNode[] => {
+      const tail = tails[i] ? <span className="text-mute">{tails[i]}</span> : null;
       if (!part) return [];
       if (part.startsWith("**")) {
-        return [<b key={i} data-t style={step()}>{part.slice(2, -2)}</b>];
+        return [
+          <span key={i} data-t style={step()}>
+            <b>{part.slice(2, -2)}</b>
+            {tail}
+          </span>,
+        ];
       }
       if (part.startsWith("[[")) {
         const name = part.slice(2, -2);
@@ -33,6 +47,7 @@ export function Story({ paragraphs, tiles }: { paragraphs: string[]; tiles: Reco
               </span>
             )}
             <b style={color ? { color } : undefined}>{name}</b>
+            {tail}
           </span>,
         ];
       }
@@ -42,6 +57,7 @@ export function Story({ paragraphs, tiles }: { paragraphs: string[]; tiles: Reco
             {part.slice(2, -2)}
             <span aria-hidden="true" className="text-[0.7em] opacity-60">↗</span>
           </a>,
+          tail && <span key={`${i}-t`}>{tail}</span>,
         ];
       }
       // Plain words: each rises on its own; spaces stay as real text so lines wrap naturally.
@@ -53,6 +69,7 @@ export function Story({ paragraphs, tiles }: { paragraphs: string[]; tiles: Reco
         ),
       );
     });
+  };
 
   return (
     <div className="story space-y-5 text-[clamp(1.375rem,2.35vw,1.9rem)] leading-[1.45]">

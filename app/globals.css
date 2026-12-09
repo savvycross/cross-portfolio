@@ -140,9 +140,8 @@ body {
 .chip > img {
   object-fit: cover;
 }
-.chip[data-kind="logo"] > img {
-  object-fit: contain;
-  padding: 0.16em;
+.chip[data-kind="logo"] {
+  box-shadow: none;
 }
 .chip-emoji {
   display: inline-block;

@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { brands } from "@/data/brands";
+import { brands, topBrands } from "@/data/brands";
 import { visibleProjects, type Project } from "@/data/projects";
 import { formatDuration, getVimeoMeta, type VimeoMeta } from "@/lib/vimeo";
 import { HeroReel } from "@/components/HeroReel";
@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { ProjectForm } from "@/components/ProjectForm";
 import { Socials } from "@/components/Socials";
 import { Story, type BrandTile } from "@/components/Story";
-import { WorkRows, type WorkGroup } from "@/components/WorkRows";
+import { WorkRows, type WorkGroup, type WorkItem } from "@/components/WorkRows";
 import Image from "next/image";
 
 function Heading({ eyebrow, id, children }: { eyebrow: string; id: string; children: React.ReactNode }) {
@@ -21,43 +21,51 @@ function Heading({ eyebrow, id, children }: { eyebrow: string; id: string; child
   );
 }
 
-/** Groups projects into one row per client, in the order they appear in data/projects.ts. */
+/**
+ * The work list: one row per top brand (data/brands.ts → topBrands, in that order),
+ * then a single "All videos" row holding every other project.
+ */
 function groupWork(projects: Project[], metas: VimeoMeta[], tiles: Record<string, BrandTile>): WorkGroup[] {
-  const groups = new Map<string, WorkGroup & { cats: Set<string> }>();
-  projects.forEach((p, i) => {
-    const name = p.concept ? "Concepts" : (p.client ?? p.title);
-    let g = groups.get(name);
-    if (!g) {
-      g = {
+  const item = (p: Project, i: number): WorkItem => ({
+    slug: p.slug,
+    title: p.title,
+    video: p.video,
+    xUrl: p.xUrl,
+    poster: p.poster ?? metas[i].thumbnail,
+    aspect: metas[i].aspect,
+    duration: formatDuration(metas[i].duration),
+    nda: p.visibility === "nda",
+  });
+  const count = (n: number) => ({ value: String(n), label: n === 1 ? "video" : "videos" });
+  const tagsOf = (ps: Project[]) => [...new Set(ps.flatMap((p) => p.categories))].slice(0, 2).join(" · ");
+
+  const rows: WorkGroup[] = topBrands.flatMap((name) => {
+    const own = projects.map((p, i) => [p, i] as const).filter(([p]) => !p.concept && p.client === name);
+    if (!own.length) return [];
+    return [
+      {
         key: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         name,
-        tile: tiles[name] ?? { src: p.poster ?? metas[i].thumbnail, kind: "thumb" },
-        meta: { value: "", label: "" },
-        tags: "",
-        items: [],
-        cats: new Set(),
-      };
-      groups.set(name, g);
-    }
-    p.categories.forEach((c) => g.cats.add(c));
-    g.items.push({
-      slug: p.slug,
-      title: p.title,
-      video: p.video,
-      poster: p.poster ?? metas[i].thumbnail,
-      aspect: metas[i].aspect,
-      duration: formatDuration(metas[i].duration),
-      nda: p.visibility === "nda",
-    });
+        tile: tiles[name],
+        meta: brands[name]?.stat ?? count(own.length),
+        tags: tagsOf(own.map(([p]) => p)),
+        items: own.map(([p, i]) => item(p, i)),
+      },
+    ];
   });
-  return [...groups.values()].map(({ cats, ...g }) => ({
-    ...g,
-    tags: [...cats].slice(0, 2).join(" · "),
-    meta: brands[g.name]?.stat ?? {
-      value: String(g.items.length),
-      label: g.name === "Concepts" ? (g.items.length === 1 ? "concept" : "concepts") : g.items.length === 1 ? "video" : "videos",
-    },
-  }));
+
+  const rest = projects.map((p, i) => [p, i] as const).filter(([p]) => p.concept || !p.client || !topBrands.includes(p.client));
+  if (rest.length) {
+    rows.push({
+      key: "all-videos",
+      name: "All videos",
+      tile: { src: null, kind: "icon" },
+      meta: count(rest.length),
+      tags: [...new Set(rest.map(([p]) => (p.concept ? `${p.title} (concept)` : (p.client ?? p.title))))].slice(0, 3).join(", ") + (rest.length > 3 ? "…" : ""),
+      items: rest.map(([p, i]) => item(p, i)),
+    });
+  }
+  return rows;
 }
 
 export default async function Home() {
@@ -75,7 +83,7 @@ export default async function Home() {
     tiles[name] = logo ? { src: logo, kind: "logo" } : { src: p.poster ?? metas[i].thumbnail, kind: "thumb" };
   });
   const groups = groupWork(visibleProjects, metas, tiles);
-  const clients = Object.keys(tiles);
+  const clients = topBrands.filter((name) => tiles[name]);
 
   return (
     <>
@@ -123,7 +131,7 @@ export default async function Home() {
                           alt=""
                           fill
                           sizes="32px"
-                          className={tiles[name].kind === "logo" ? "object-contain p-1.5" : "object-cover"}
+                          className="object-cover"
                         />
                       )}
                     </span>

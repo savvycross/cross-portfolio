@@ -2,8 +2,8 @@
 // per brand, and the story paragraph at the top links brand names to these.
 //
 // Every field is optional:
-//   logo   square logo in /public/logos (e.g. "/logos/aster.svg"). Without one,
-//          the brand's first video thumbnail is used as its little tile.
+//   logo   square logo in /public/logos (e.g. "/logos/aster.jpg"), edge to edge.
+//          Without one, the brand's first video thumbnail is used as its little tile.
 //   color  brand colour for the name in the story paragraph (e.g. "#6c5ce7").
 //          Without one, the name is set in bold black.
 //   stat   one proof point for the brand's row, e.g. { value: "1M+", label: "views on X" }.
@@ -17,15 +17,21 @@ export type Brand = {
   url?: string;
 };
 
+/**
+ * The brands that lead the homepage, in this order: they get their own work rows
+ * and the "worked with" strip. Every other project goes into the "All videos" row.
+ */
+export const topBrands = ["Aster", "Flap", "Nillion", "Sendana", "SP3ND"];
+
 export const brands: Record<string, Brand> = {
-  Aster: {},
+  Aster: { logo: "/logos/aster.jpg" },
+  Flap: { logo: "/logos/flap.jpg" },
+  Nillion: { logo: "/logos/nillion.jpg" },
+  Sendana: { logo: "/logos/sendana.png" },
+  SP3ND: { logo: "/logos/sp3nd.jpg" },
   Noise: {},
-  Flap: {},
-  Sendana: {},
-  SP3ND: {},
   Klava: {},
   nilGPT: {},
   Hedge: {},
   Wordsmith: {},
-  Nillion: {},
 };

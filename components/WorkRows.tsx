@@ -10,6 +10,7 @@ export type WorkItem = {
   slug: string;
   title: string;
   video: string;
+  xUrl?: string;
   poster: string | null;
   aspect: number;
   duration: string | null;
@@ -50,14 +51,15 @@ export function WorkRows({ groups }: { groups: WorkGroup[] }) {
               className="flex w-full cursor-pointer items-center gap-4 p-3 pr-5 text-left sm:p-4 sm:pr-6"
             >
               <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-surface">
-                {g.tile.src && (
-                  <Image
-                    src={g.tile.src}
-                    alt=""
-                    fill
-                    sizes="44px"
-                    className={g.tile.kind === "logo" ? "object-contain p-2" : "object-cover"}
-                  />
+                {g.tile.src ? (
+                  <Image src={g.tile.src} alt="" fill sizes="44px" className="object-cover" />
+                ) : (
+                  // "All videos": a stack-of-clips icon.
+                  <svg viewBox="0 0 20 20" className="size-5 text-bone" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <rect x="2.5" y="5.5" width="12" height="11" rx="2" />
+                    <path d="M5.5 3.5h10a2 2 0 0 1 2 2v8" strokeLinecap="round" />
+                    <path d="M7.5 8.6v4.8l4-2.4z" fill="currentColor" stroke="none" />
+                  </svg>
                 )}
               </span>
               <span className="min-w-0 flex-1">
@@ -85,9 +87,23 @@ export function WorkRows({ groups }: { groups: WorkGroup[] }) {
                       )}
                       <figcaption className="mt-2.5 flex items-baseline justify-between gap-3 px-0.5 text-[14px]">
                         <span className="truncate text-bone">{it.title}</span>
-                        <Link href={`/work/${it.slug}`} className="shrink-0 text-[13px] text-mute transition-colors hover:text-bone">
-                          Details ↗
-                        </Link>
+                        {it.xUrl ? (
+                          <a
+                            href={it.xUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex shrink-0 items-center gap-1.5 text-[13px] text-mute transition-colors hover:text-bone"
+                          >
+                            <svg viewBox="0 0 24 24" className="size-3" fill="currentColor" aria-hidden="true">
+                              <path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z" />
+                            </svg>
+                            View on X
+                          </a>
+                        ) : (
+                          <Link href={`/work/${it.slug}`} className="shrink-0 text-[13px] text-mute transition-colors hover:text-bone">
+                            Details ↗
+                          </Link>
+                        )}
                       </figcaption>
                     </figure>
                   ))}

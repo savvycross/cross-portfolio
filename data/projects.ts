@@ -25,6 +25,8 @@ export type Project = {
   highlights?: string[];
   /** Full project video (Vimeo URL). */
   video: string;
+  /** Optional link to where the video was posted on X. Shown as "View on X". */
+  xUrl?: string;
   /** Optional 3–6s Vimeo clip for hover previews. Falls back to the full video. */
   preview?: string;
   /** Optional poster override. Falls back to the Vimeo thumbnail. */
@@ -54,6 +56,7 @@ export const projects: Project[] = [
     role: "Motion Designer",
     summary: "Motion design for Aster, showing how to open a position.",
     video: "https://vimeo.com/1252824289",
+    xUrl: "https://x.com/Aster_DEX/status/2120109538896753119",
     visibility: "public",
   },
   {
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     role: "Motion Designer",
     summary: "Motion design for Aster in Bangkok.",
     video: "https://vimeo.com/1252825907",
+    xUrl: "https://x.com/Aster_DEX/status/2122963096587428330",
     visibility: "public",
   },
   {
@@ -84,6 +88,7 @@ export const projects: Project[] = [
     role: "Motion Designer",
     summary: "An invitation piece for Flap.",
     video: "https://vimeo.com/1252828740",
+    xUrl: "https://x.com/irene_cc06/status/2124728451190190305",
     visibility: "public",
   },
   {
@@ -94,6 +99,7 @@ export const projects: Project[] = [
     role: "Motion Designer",
     summary: "Motion design for Flap in Bangkok.",
     video: "https://vimeo.com/1252828706",
+    xUrl: "https://x.com/flapdotsh/status/2126211328159449094",
     visibility: "public",
   },
   {
