@@ -98,6 +98,19 @@ export default async function ProjectPage({ params }: Params) {
             {project.concept && <span className="ml-3 text-gold">Concept</span>}
           </p>
           <h1 className="font-display mt-6 text-[clamp(2.5rem,6vw,5.5rem)]">{project.title}</h1>
+          {project.xUrl && (
+            <a
+              href={project.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-bone px-5 py-2.5 text-[14px] font-medium text-ink transition-transform hover:-translate-y-0.5"
+            >
+              <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z" />
+              </svg>
+              View the post on X
+            </a>
+          )}
         </div>
       </header>
 

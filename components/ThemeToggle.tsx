@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 type Theme = "dark" | "light";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 
   function toggle() {
@@ -28,7 +28,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-10 cursor-pointer place-items-center rounded-full border border-line text-bone transition-colors hover:border-bone/40"
+      className="grid size-9 cursor-pointer place-items-center rounded-full bg-card text-bone shadow-[var(--shadow)] transition-transform hover:-translate-y-0.5"
     >
       {theme === "dark" ? (
         // Sun

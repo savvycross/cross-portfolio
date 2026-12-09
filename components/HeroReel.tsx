@@ -71,7 +71,7 @@ export function HeroReel({ loopUrl, reelUrl, poster, aspect, duration }: Props) 
               onClick={() => setFull(true)}
               className="group flex cursor-pointer items-center gap-3 rounded-full border border-white/20 bg-black/55 py-2 pl-2 pr-5 text-sm text-white backdrop-blur-md transition-colors hover:border-white/50"
             >
-              <span className="grid size-9 place-items-center rounded-full bg-volt text-on-volt transition-transform duration-500 group-hover:scale-110">
+              <span className="grid size-9 place-items-center rounded-full bg-white text-[#121214] transition-transform duration-500 group-hover:scale-110">
                 <PlayIcon />
               </span>
               Play reel with sound

@@ -6,7 +6,19 @@ export type SocialLink = { label: string; href: string };
 
 export const site = {
   name: "Cross Makele",
+  handle: "@0xcrosss",
   shortTitle: "Motion Designer",
+
+  // The opening paragraph. Write it like a sentence you'd say out loud.
+  //   **words**   bold, in black
+  //   [[Brand]]   brand tile + name (details in data/brands.ts)
+  //   {{Label}}   a small highlighted tag that jumps to the contact section
+  // Each string is its own paragraph; the ones after the first are a touch smaller.
+  story: [
+    "Hi, I'm **Cross Makele**, a motion designer helping brands explain what they're building. I make launch, product and campaign videos for [[Aster]], [[Flap]], [[Nillion]], [[Sendana]] and [[SP3ND]], across **Web3**, **AI** and **fintech**.",
+    "Built in **After Effects**, **Figma** and **Blender**.",
+    "Open to {{Freelance}}, {{Full-time}} and {{Retainer}} work.",
+  ],
   title: "Motion designer helping brands explain what they are building to their audience.",
   positioning:
     "I create motion design and product-focused visual content for startups and technology brands — especially AI, fintech, SaaS, Web3 and digital products.",

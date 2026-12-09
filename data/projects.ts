@@ -25,6 +25,8 @@ export type Project = {
   highlights?: string[];
   /** Full project video (Vimeo URL). */
   video: string;
+  /** Optional link to where the video was posted on X. Shown as "View on X". */
+  xUrl?: string;
   /** Optional 3–6s Vimeo clip for hover previews. Falls back to the full video. */
   preview?: string;
   /** Optional poster override. Falls back to the Vimeo thumbnail. */
@@ -47,14 +49,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "aster",
-    title: "Aster",
+    slug: "aster-open-a-position",
+    title: "Aster · Open a Position",
     client: "Aster",
     categories: ["Product Motion"],
     role: "Motion Designer",
-    summary: "Motion design work for Aster.",
+    summary: "Motion design for Aster, showing how to open a position.",
     video: "https://vimeo.com/1252824289",
-    videos: [{ src: "https://vimeo.com/1252825907", alt: "Aster video 2", type: "video" }],
+    xUrl: "https://x.com/Aster_DEX/status/2120109538896753119",
+    visibility: "public",
+  },
+  {
+    slug: "aster-in-bangkok",
+    title: "Aster in Bangkok",
+    client: "Aster",
+    categories: ["Product Motion"],
+    role: "Motion Designer",
+    summary: "Motion design for Aster in Bangkok.",
+    video: "https://vimeo.com/1252825907",
+    xUrl: "https://x.com/Aster_DEX/status/2122963096587428330",
     visibility: "public",
   },
   {
@@ -68,19 +81,42 @@ export const projects: Project[] = [
     visibility: "public",
   },
   {
-    slug: "flap",
-    title: "Flap",
+    slug: "flap-invitation",
+    title: "Flap Invitation",
     client: "Flap",
     categories: ["Product Motion"],
     role: "Motion Designer",
-    summary: "Motion design work for Flap.",
+    summary: "An invitation piece for Flap.",
     video: "https://vimeo.com/1252828740",
-    videos: [{ src: "https://vimeo.com/1252828706", alt: "Flap video 2", type: "video" }],
+    xUrl: "https://x.com/irene_cc06/status/2124728451190190305",
+    visibility: "public",
+  },
+  {
+    slug: "flap-in-bangkok",
+    title: "Flap in Bangkok",
+    client: "Flap",
+    categories: ["Product Motion"],
+    role: "Motion Designer",
+    summary: "Motion design for Flap in Bangkok.",
+    video: "https://vimeo.com/1252828706",
+    xUrl: "https://x.com/flapdotsh/status/2126211328159449094",
+    visibility: "public",
+  },
+  {
+    slug: "sendana-launch",
+    title: "Sendana Launch",
+    client: "Sendana",
+    categories: ["Fintech", "Product Launch"],
+    year: 2026,
+    role: "Motion Designer",
+    summary: "The launch video for Sendana: a virtual US bank account for people who earn from abroad.",
+    video: "https://vimeo.com/1253955203",
+    xUrl: "https://x.com/SendanaGlobal/status/2062173709713199421",
     visibility: "public",
   },
   {
     slug: "sendana",
-    title: "Sendana",
+    title: "Sendana · Direct-to-Bank",
     client: "Sendana",
     categories: ["Fintech", "Product Motion"],
     year: 2026,
@@ -90,6 +126,7 @@ export const projects: Project[] = [
       "Product-focused motion work for Sendana, a financial platform built for freelancers, remote workers and content creators.",
     highlights: ["Product explainer", "Direct-To-Bank feature video", "UI / product animation"],
     video: "https://vimeo.com/1230687021",
+    xUrl: "https://x.com/SendanaGlobal/status/2079584940790800694",
     visibility: "public",
   },
   {
@@ -173,6 +210,19 @@ export const projects: Project[] = [
     role: "Motion Designer",
     summary: "Motion design work created around Nillion’s technology and product ecosystem.",
     video: "https://vimeo.com/1230726751",
+    visibility: "public",
+  },
+  {
+    slug: "nillion-logo-animation",
+    title: "Nillion Logo Animation",
+    client: "Nillion",
+    categories: ["Logo Animation", "Web3"],
+    year: 2025,
+    role: "Motion Designer",
+    summary: "A self-initiated logo animation for Nillion.",
+    video: "https://vimeo.com/1253953731",
+    xUrl: "https://x.com/0xCrosss/status/1985709387181126077",
+    concept: true,
     visibility: "public",
   },
 ];
