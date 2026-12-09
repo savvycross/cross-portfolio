@@ -49,9 +49,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <div className="frame">
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
         <BackToTop />
         <CursorLabel />
       </body>

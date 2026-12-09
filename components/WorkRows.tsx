@@ -41,6 +41,17 @@ export function WorkRows({ groups }: { groups: WorkGroup[] }) {
     <ul className="space-y-3">
       {groups.map((g) => {
         const isOpen = open.has(g.key);
+        if (!g.items.length) {
+          return (
+            <li key={g.key} className="card flex items-center gap-4 p-3 pr-5 sm:p-4 sm:pr-6">
+              <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-surface">
+                {g.tile.src && <Image src={g.tile.src} alt="" fill sizes="44px" className="object-cover" />}
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[16px] font-medium tracking-[-0.01em] text-bone">{g.name}</span>
+              <span className="shrink-0 rounded-full bg-surface px-3 py-1 text-[13px] text-soft">{g.meta.label}</span>
+            </li>
+          );
+        }
         return (
           <li key={g.key} className="row card" data-open={isOpen || undefined}>
             <button

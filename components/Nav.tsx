@@ -11,8 +11,8 @@ const links = [
 /** Quiet header: name and handle on the left, a few links and the theme switch on the right. */
 export function Nav() {
   return (
-    <header className="container-x">
-      <nav aria-label="Main" className="flex h-[var(--header)] items-center justify-between gap-6">
+    <header className="border-b border-line">
+      <nav aria-label="Main" className="container-x flex h-[var(--header)] items-center justify-between gap-6">
         <Link href="/" className="text-[15px] font-semibold tracking-[-0.01em] text-bone">
           {site.name} <span className="font-normal text-mute">{site.handle}</span>
         </Link>
