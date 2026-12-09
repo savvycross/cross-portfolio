@@ -142,7 +142,10 @@ export default async function Home() {
           <p id="clients-title" className="eyebrow text-center">
             Worked with
           </p>
-          <ul className="cells mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          <ul
+            className="cells mt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+            style={{ "--n": clients.length } as React.CSSProperties}
+          >
             {clients.map((name, i) => (
               <Reveal as="li" key={name} variant="ui" delay={i * 60} className="cell flex items-center justify-center gap-2.5 px-4 py-6">
                 <span className="relative size-7 shrink-0 overflow-hidden rounded-[8px] bg-surface">

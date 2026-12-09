@@ -22,10 +22,12 @@ export type Brand = {
  * and the "worked with" strip. Every other project goes into the "All videos" row.
  * A top brand with no projects yet still gets a row, marked "Coming soon".
  */
-export const topBrands = ["Aster", "Flap", "Nillion", "Sendana", "Bachs", "SP3ND"];
+export const topBrands = ["Aster", "CircuitX", "Flap", "Nillion", "Sendana", "Bachs", "SP3ND"];
 
 export const brands: Record<string, Brand> = {
   Aster: { logo: "/logos/aster.jpg" },
+  // Every CircuitX video since launch. Add a milestone as `stat`, e.g. { value: "$XM+", label: "volume" }.
+  CircuitX: { logo: "/logos/circuitx.png", url: "https://circuitx.trade" },
   Flap: { logo: "/logos/flap.jpg" },
   Nillion: { logo: "/logos/nillion.jpg" },
   Sendana: { logo: "/logos/sendana.png" },
