@@ -7,6 +7,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { themeScript } from "@/lib/head-scripts";
 import { CursorLabel } from "@/components/CursorLabel";
 import { site } from "@/data/site";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const description = site.positioning;
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <BackToTop />
         <CursorLabel />
+        <Analytics />
       </body>
     </html>
   );
