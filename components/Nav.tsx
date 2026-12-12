@@ -28,6 +28,11 @@ export function Nav() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="rounded-full px-3.5 py-2 text-[14px] text-soft transition-colors hover:bg-surface hover:text-bone">
+                Resume
+              </a>
+            </li>
           </ul>
           <Link
             href="/#start"

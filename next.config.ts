@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 95],
     remotePatterns: [{ protocol: "https", hostname: "i.vimeocdn.com" }],
   },
+  // Short link to the resume PDF (not available in the static GitHub Pages build).
+  ...(pages
+    ? {}
+    : { redirects: async () => [{ source: "/resume", destination: "/cross-makele-resume.pdf", permanent: false }] }),
 };
 
 export default nextConfig;
