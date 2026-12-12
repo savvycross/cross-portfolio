@@ -44,7 +44,7 @@ export const site = {
   openingAnimation: null as string | null,
   showreel: "https://vimeo.com/1254772185",
   // Optional poster override (path in /public or full URL). Falls back to the Vimeo thumbnail.
-  showreelPoster: null as string | null,
+  showreelPoster: "/images/showreel-poster.jpg" as string | null,
 
   // Only add platforms with real URLs. Empty list = the socials row is hidden.
   socials: [
