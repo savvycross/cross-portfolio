@@ -71,6 +71,16 @@ export const projects: Project[] = [
     visibility: "public",
   },
   {
+    slug: "showreel-2026-jan-june",
+    title: "2026 (Jan–June) Showreel",
+    categories: ["Showreel"],
+    role: "Motion Designer",
+    year: 2026,
+    summary: "A cut of my motion work from January to June 2026.",
+    video: "https://vimeo.com/1230727683",
+    visibility: "public",
+  },
+  {
     slug: "pons",
     title: "Pons Intro",
     client: "Pons",
