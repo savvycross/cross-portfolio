@@ -42,7 +42,7 @@ export const site = {
   // Vimeo links. Set openingAnimation to a Vimeo URL to loop it in the hero;
   // when it's null the hero loops the showreel instead.
   openingAnimation: null as string | null,
-  showreel: "https://vimeo.com/1230727683",
+  showreel: "https://vimeo.com/1254772185",
   // Optional poster override (path in /public or full URL). Falls back to the Vimeo thumbnail.
   showreelPoster: null as string | null,
 
