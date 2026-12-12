@@ -27,6 +27,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cross-portfolio-gamma.vercel.app",
   email: "crossanimations1@gmail.com",
   bookingUrl: "https://cal.com/0xcrosss/motiondesign",
+  // The resume PDF in /public. Also reachable at /resume (see next.config.ts).
+  resume: "/cross-makele-resume.pdf",
   availability:
     "Available to take on freelance projects, full-time roles, collaborations and retainers in motion design.",
   // The rotating availability line: the label stays still, the phrases cycle.

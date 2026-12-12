@@ -216,6 +216,14 @@ export default async function Home() {
               >
                 Book a call
               </a>
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card rounded-full px-6 py-3 text-[15px] font-medium text-bone transition-transform hover:-translate-y-0.5"
+              >
+                Resume
+              </a>
             </div>
             <Socials className="mt-8 justify-center" />
           </Reveal>
